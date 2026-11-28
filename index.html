@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101f2e">
+<title>Danish Port Exposure Lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data/ports.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><strong>Danish Port Exposure Lab</strong><a href="https://github.com/Ehsan-Ch/danish-port-exposure-lab">GitHub ↗</a></div></header>
+<main class="wrap">
+  <section class="intro"><div class="eyebrow">INTERNATIONAL FREIGHT · STATBANK SKIB44</div>
+    <h1>How dependent are ports<br>on a single partner?</h1>
+    <p>Compare partner concentration across major Danish ports and estimate how much recorded freight a hypothetical volume reduction would affect.</p>
+  </section>
+  <form class="filters" aria-label="Exposure scenario">
+    <label for="year">Baseline year<select id="year"></select></label>
+    <label for="direction">Direction<select id="direction"></select></label>
+    <label for="partner">Partner affected<select id="partner"></select></label>
+    <label for="reduction">Partner volume reduction <output id="percent" for="reduction">25%</output>
+      <input id="reduction" type="range" min="0" max="100" value="25" step="1">
+    </label>
+  </form>
+  <p class="scenario-note">The scenario applies the selected reduction to that partner’s recorded volume. It assumes no rerouting or replacement cargo.</p>
+  <section class="metrics" aria-label="Scenario summary" aria-live="polite">
+    <article><h2>Published freight total</h2><strong id="baseline"></strong><p id="baseline-label"></p></article>
+    <article><h2>Affected freight</h2><strong id="affected"></strong><p id="affected-share"></p></article>
+    <article><h2>Largest port exposure</h2><strong id="most"></strong><p id="most-name"></p></article>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2>Port comparison</h2><p id="coverage"></p></div>
+      <div class="actions"><label for="sort">Rank by<select id="sort">
+        <option value="loss">Affected freight</option><option value="lossShare">Affected share</option>
+        <option value="largestShare">Top partner share</option><option value="total">Published volume</option>
+      </select></label><button type="button" id="download">Download CSV ↓</button></div>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Port comparison figures" tabindex="0"><table>
+      <thead><tr><th scope="col">Port</th><th scope="col">Total</th><th scope="col">Top partner share</th><th scope="col">Affected freight</th><th scope="col">Affected share</th></tr></thead>
+      <tbody id="ports"></tbody>
+    </table></div>
+  </section>
+  <section class="panel" id="details">
+    <div class="panel-head"><div><h2>Port partner mix</h2><p id="port-note"></p></div>
+      <label for="port">Port<select id="port"></select></label>
+    </div>
+    <div id="mix" class="mix"></div>
+    <p class="small" id="mix-note"></p>
+  </section>
+  <footer>
+    <p>Partner is the reported country or region of loading or unloading. The published aggregate and named port rows are separate source observations. Zero-volume ports for the chosen year and direction are excluded.</p>
+    <p>Top partner share divides the largest named partner volume by the published port total, which includes unspecified partners. Rounded partner volumes can differ slightly from the published total.</p>
+    <a href="https://m.statbank.dk/TableInfo/SKIB44?lang=1">Statistics Denmark · Statbank SKIB44 ↗</a>
+  </footer>
+</main>
+</body>
+</html>
